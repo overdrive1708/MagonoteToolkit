@@ -97,5 +97,21 @@ namespace MagonoteToolkit.Models
             };
             _ = WeakReferenceMessenger.Default.Send(message);
         }
+
+        /// <summary>
+        /// 進捗情報変更メッセージ送信処理(進捗メッセージ通知)
+        /// </summary>
+        /// <param name="progressMessage">進捗メッセージ</param>
+        public static void SendProgressInfoChangeMessageNotify(string progressMessage)
+        {
+            ProgressInfoChangeMessage message = new()
+            {
+                ProgressMaximum = 1,
+                ProgressValue = 0,
+                IsProgressIndeterminate = false,
+                ProgressMessage = progressMessage
+            };
+            _ = WeakReferenceMessenger.Default.Send(message);
+        }
     }
 }
