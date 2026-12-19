@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Changed feature by issue.([Issue #112](https://github.com/overdrive1708/MagonoteToolkit/issues/112))
+
 ### Security
 
 - Update third parties component.
