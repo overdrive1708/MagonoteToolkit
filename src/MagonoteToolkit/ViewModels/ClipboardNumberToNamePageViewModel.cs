@@ -27,18 +27,6 @@ namespace MagonoteToolkit.ViewModels
         private string _clipboardStrings = string.Empty;
 
         /// <summary>
-        /// プログレスバー不確定フラグ
-        /// </summary>
-        [ObservableProperty]
-        private bool _progressIsIndeterminate = false;
-
-        /// <summary>
-        /// 進捗メッセージ
-        /// </summary>
-        [ObservableProperty]
-        private string _progressMessage = string.Empty;
-
-        /// <summary>
         /// 操作可能フラグ
         /// </summary>
         [ObservableProperty]
@@ -52,6 +40,14 @@ namespace MagonoteToolkit.ViewModels
         /// </summary>
         [RelayCommand]
         private void Examination() => ExecuteCommandExamination();
+
+        //--------------------------------------------------
+        // 内部データ
+        //--------------------------------------------------
+        /// <summary>
+        /// 進捗メッセージ
+        /// </summary>
+        private string _progressMessage = string.Empty;
 
         //--------------------------------------------------
         // メソッド
@@ -73,8 +69,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             // クリップボード文字列を取得して表示する
             if (Clipboard.ContainsText())
@@ -111,8 +107,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
     }
 }
