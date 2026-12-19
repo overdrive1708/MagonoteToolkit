@@ -1222,8 +1222,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   テストケース生成を行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   テストケース生成を行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowTestCaseGenerating {
             get {

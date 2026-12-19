@@ -560,8 +560,7 @@
     <value>テストケース生成実施</value>
   </data>
   <data name="MessageStatusNowTestCaseGenerating" xml:space="preserve">
-    <value>テストケース生成を行っています｡
-しばらくお待ちください｡</value>
+    <value>テストケース生成を行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="AITestCaseGeneration" xml:space="preserve">
     <value>AIテストケース生成</value>
