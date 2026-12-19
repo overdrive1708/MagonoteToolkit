@@ -410,8 +410,7 @@
     <value>翻訳実施</value>
   </data>
   <data name="MessageStatusNowTranslation" xml:space="preserve">
-    <value>翻訳を行っています｡
-しばらくお待ちください｡</value>
+    <value>翻訳を行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="AITranslationDefaultPrompt" xml:space="preserve">
     <value>あなたはプロの翻訳家です。

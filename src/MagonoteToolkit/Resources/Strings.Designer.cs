@@ -1234,8 +1234,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   翻訳を行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   翻訳を行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowTranslation {
             get {
