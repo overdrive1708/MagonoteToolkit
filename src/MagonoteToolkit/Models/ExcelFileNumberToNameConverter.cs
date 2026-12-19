@@ -1,5 +1,5 @@
 ﻿using ClosedXML.Excel;
-using CsvHelper.Configuration;
+using CsvHelper;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -11,7 +11,7 @@ namespace MagonoteToolkit.Models
     /// <summary>
     /// ExcelファイルID->名称変換クラス
     /// </summary>
-    public class ExcelFileNumberToNameConverter
+    public partial class ExcelFileNumberToNameConverter
     {
         /// <summary>
         /// 調査結果クラス
@@ -52,16 +52,19 @@ namespace MagonoteToolkit.Models
         /// <summary>
         /// ルールクラス
         /// </summary>
-        public class Rule
+        [CsvRecord]
+        public partial class Rule
         {
             /// <summary>
             /// 数値
             /// </summary>
+            [CsvColumn("Number")]
             public string Number { get; set; } = string.Empty;
 
             /// <summary>
             /// 名称
             /// </summary>
+            [CsvColumn("Name")]
             public string Name { get; set; } = string.Empty;
         }
 
@@ -203,13 +206,14 @@ namespace MagonoteToolkit.Models
             }
 
             // 変換ルールファイルの読み込み
-            CsvConfiguration options = new(CultureInfo.InvariantCulture)
+            CsvReaderOptions options = new()
             {
-                HasHeaderRecord = true
+                FormatProvider = CultureInfo.InvariantCulture,
+                HasHeader = true
             };
 
             using StreamReader srCsv = new(ruleFilename, System.Text.Encoding.UTF8);
-            using CsvHelper.CsvReader csv = new(srCsv, options);
+            using CsvReader csv = CsvReader.Create(srCsv, options);
             _rules = csv.GetRecords<Rule>().ToList();
 
             srCsv.Close();
