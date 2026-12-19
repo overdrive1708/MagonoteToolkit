@@ -58,12 +58,6 @@ namespace MagonoteToolkit.ViewModels
         [ObservableProperty]
         private bool _isOperationEnable = true;
 
-        /// <summary>
-        /// ステータスメッセージ
-        /// </summary>
-        [ObservableProperty]
-        private string _statusMessage = string.Empty;
-
         //--------------------------------------------------
         // バインディングコマンド
         //--------------------------------------------------
@@ -72,6 +66,14 @@ namespace MagonoteToolkit.ViewModels
         /// </summary>
         [RelayCommand]
         private void Overwrite() => ExecuteCommandOverwrite();
+
+        //--------------------------------------------------
+        // 内部データ
+        //--------------------------------------------------
+        /// <summary>
+        /// ステータスメッセージ
+        /// </summary>
+        private string _statusMessage = string.Empty;
 
         //--------------------------------------------------
         // メソッド
@@ -124,7 +126,8 @@ namespace MagonoteToolkit.ViewModels
 
             AfterModificationClipboardStrings = ClipboardReader.ReadText();
 
-            StatusMessage = Resources.Strings.MessageStatusCompleteOverwriteClipboard;
+            _statusMessage = Resources.Strings.MessageStatusCompleteOverwriteClipboard;
+            Messages.SendProgressInfoChangeMessageNotify(_statusMessage);
 
             // 書き換え後処理
             IsOperationEnable = true;
