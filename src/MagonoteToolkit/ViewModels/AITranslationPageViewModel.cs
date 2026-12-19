@@ -102,7 +102,7 @@ namespace MagonoteToolkit.ViewModels
         {
             // 翻訳前処理
             IsOperationEnable = false;
-            TranslationOutputText = Resources.Strings.MessageStatusNowTranslation;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(Resources.Strings.MessageStatusNowTranslation);
 
             // 翻訳処理
             await Task.Run(() =>
@@ -112,6 +112,7 @@ namespace MagonoteToolkit.ViewModels
 
             // 翻訳後処理
             IsOperationEnable = true;
+            Messages.SendProgressInfoChangeMessageComplete(Resources.Strings.MessageStatusCompleteProcessing);
         }
 
         /// <summary>

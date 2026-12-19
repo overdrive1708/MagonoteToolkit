@@ -75,18 +75,6 @@ namespace MagonoteToolkit.ViewModels
         private ObservableCollection<MonitorResultViewInfo> _monitorResult = [];
 
         /// <summary>
-        /// プログレスバー不確定フラグ
-        /// </summary>
-        [ObservableProperty]
-        private bool _progressIsIndeterminate = false;
-
-        /// <summary>
-        /// 進捗メッセージ
-        /// </summary>
-        [ObservableProperty]
-        private string _progressMessage = string.Empty;
-
-        /// <summary>
         /// 操作可能フラグ
         /// </summary>
         [ObservableProperty]
@@ -156,6 +144,14 @@ namespace MagonoteToolkit.ViewModels
         private void Recheck() => ExecuteCommandRecheck();
 
         //--------------------------------------------------
+        // 内部データ
+        //--------------------------------------------------
+        /// <summary>
+        /// 進捗メッセージ
+        /// </summary>
+        private string _progressMessage = string.Empty;
+
+        //--------------------------------------------------
         // メソッド
         //--------------------------------------------------
         /// <summary>
@@ -180,8 +176,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             // ファイル変更監視結果生成
             await Task.Run(() =>
@@ -191,8 +187,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -262,8 +258,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             await Task.Run(() =>
             {
@@ -304,8 +300,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -315,8 +311,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             await Task.Run(() =>
             {
@@ -329,8 +325,8 @@ namespace MagonoteToolkit.ViewModels
             
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -340,8 +336,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             await Task.Run(() =>
             {
@@ -360,8 +356,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -371,8 +367,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             // ファイル変更監視結果生成
             await Task.Run(() =>
@@ -386,8 +382,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -397,8 +393,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             // ファイル変更監視結果生成
             await Task.Run(() =>
@@ -418,8 +414,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -429,8 +425,8 @@ namespace MagonoteToolkit.ViewModels
         {
             // 操作禁止&プログレスバー更新
             IsOperationEnable = false;
-            ProgressIsIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
 
             // ファイル変更監視結果生成
             await Task.Run(() =>
@@ -441,8 +437,8 @@ namespace MagonoteToolkit.ViewModels
 
             // 操作許可&プログレスバー更新
             IsOperationEnable = true;
-            ProgressIsIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -490,7 +486,8 @@ namespace MagonoteToolkit.ViewModels
                 MonitorResult.Add(view);
             }
 
-            ProgressMessage = Resources.Strings.MessageStatusCompleteCheck;
+            _progressMessage = Resources.Strings.MessageStatusCompleteCheck;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
     }
 }

@@ -76,13 +76,14 @@ namespace MagonoteToolkit.ViewModels
         {
             // ソースコードレビュー前処理
             IsOperationEnable = false;
-            SourceCodeReviewResult = Resources.Strings.MessageStatusNowSourceCodeReviewing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(Resources.Strings.MessageStatusNowSourceCodeReviewing);
 
             // ソースコードレビュー処理
             SourceCodeReviewResult = await Task.Run(() => AISourceCodeReviewer.SourceCodeReview(SourceCodeReviewTarget, SelectedModel));
 
             // ソースコードレビュー後処理
             IsOperationEnable = true;
+            Messages.SendProgressInfoChangeMessageComplete(Resources.Strings.MessageStatusCompleteProcessing);
         }
 
         /// <summary>

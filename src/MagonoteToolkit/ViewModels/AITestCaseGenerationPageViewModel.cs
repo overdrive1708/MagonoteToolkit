@@ -73,13 +73,14 @@ namespace MagonoteToolkit.ViewModels
         {
             // テストケース生成前処理
             IsOperationEnable = false;
-            TestCaseGenerationResult = Resources.Strings.MessageStatusNowTestCaseGenerating;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(Resources.Strings.MessageStatusNowTestCaseGenerating);
 
             // テストケース生成処理
             TestCaseGenerationResult = await Task.Run(() => AITestCaseGenerator.Generate(TestCaseGenerationTargetSourceCode, SelectedModel));
 
             // テストケース生成後処理
             IsOperationEnable = true;
+            Messages.SendProgressInfoChangeMessageComplete(Resources.Strings.MessageStatusCompleteProcessing);
         }
 
         /// <summary>

@@ -1204,8 +1204,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   校正を行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   校正を行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowProofreading {
             get {
@@ -1214,8 +1213,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   ソースコードレビューを行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   ソースコードレビューを行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowSourceCodeReviewing {
             get {
@@ -1224,8 +1222,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   テストケース生成を行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   テストケース生成を行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowTestCaseGenerating {
             get {
@@ -1234,8 +1231,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   翻訳を行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   翻訳を行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowTranslation {
             get {

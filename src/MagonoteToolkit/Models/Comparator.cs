@@ -38,7 +38,7 @@ namespace MagonoteToolkit.Models
             int progressValue;
             CompareListItemsResult result = new();
 
-            SendProgressInfoChangeMessageNowComparisonStart();
+            Models.Messages.SendProgressInfoChangeMessageProcessingIndeterminate(Resources.Strings.MessageStatusNowProcessing);
 
             // 改行コードで分割してリスト化
             HashSet<string> beforeList = [.. beforeListItems.Split(["\r\n", "\r", "\n"], StringSplitOptions.None)];
@@ -55,7 +55,7 @@ namespace MagonoteToolkit.Models
                     addList.Add(item);
                 }
                 progressValue++;
-                SendProgressInfoChangeMessageNowComparisonAdd(progressMaximum, progressValue);
+                Models.Messages.SendProgressInfoChangeMessageProcessing(progressMaximum, progressValue, string.Format(Resources.Strings.MessageStatusNowComparisonAdd, progressValue, progressMaximum));
             }
             result.AddListItems = string.Join(Environment.NewLine, addList);
 
@@ -70,77 +70,13 @@ namespace MagonoteToolkit.Models
                     deleteList.Add(item);
                 }
                 progressValue++;
-                SendProgressInfoChangeMessageNowComparisonDelete(progressMaximum, progressValue);
+                Models.Messages.SendProgressInfoChangeMessageProcessing(progressMaximum, progressValue, string.Format(Resources.Strings.MessageStatusNowComparisonDelete, progressValue, progressMaximum));
             }
             result.DeleteListItems = string.Join(Environment.NewLine, deleteList);
 
-            SendProgressInfoChangeMessageNowComparisonEnd();
+            Models.Messages.SendProgressInfoChangeMessageComplete(Resources.Strings.MessageStatusCompleteComparison);
 
             return result;
-        }
-
-        /// <summary>
-        /// 進捗情報変更メッセージ送信処理(比較開始)
-        /// </summary>
-        private static void SendProgressInfoChangeMessageNowComparisonStart()
-        {
-            ProgressInfoChangeMessage message = new()
-            {
-                ProgressMaximum = 1,
-                ProgressValue = 0,
-                IsProgressIndeterminate = true,
-                ProgressMessage = Resources.Strings.MessageStatusNowProcessing
-            };
-            _ = WeakReferenceMessenger.Default.Send(message);
-        }
-
-        /// <summary>
-        /// 進捗情報変更メッセージ送信処理(比較中：追加)
-        /// </summary>
-        /// <param name="progressMaximum">最大値</param>
-        /// <param name="progressValue">現在値</param>
-        private static void SendProgressInfoChangeMessageNowComparisonAdd(int progressMaximum, int progressValue)
-        {
-            ProgressInfoChangeMessage message = new()
-            {
-                ProgressMaximum = progressMaximum,
-                ProgressValue = progressValue,
-                IsProgressIndeterminate = false,
-                ProgressMessage = string.Format(Resources.Strings.MessageStatusNowComparisonAdd, progressValue, progressMaximum)
-            };
-            _ = WeakReferenceMessenger.Default.Send(message);
-        }
-
-        /// <summary>
-        /// 進捗情報変更メッセージ送信処理(比較中：削除)
-        /// </summary>
-        /// <param name="progressMaximum">最大値</param>
-        /// <param name="progressValue">現在値</param>
-        private static void SendProgressInfoChangeMessageNowComparisonDelete(int progressMaximum, int progressValue)
-        {
-            ProgressInfoChangeMessage message = new()
-            {
-                ProgressMaximum = progressMaximum,
-                ProgressValue = progressValue,
-                IsProgressIndeterminate = false,
-                ProgressMessage = string.Format(Resources.Strings.MessageStatusNowComparisonDelete, progressValue, progressMaximum)
-            };
-            _ = WeakReferenceMessenger.Default.Send(message);
-        }
-
-        /// <summary>
-        /// 進捗情報変更メッセージ送信処理(比較終了)
-        /// </summary>
-        private static void SendProgressInfoChangeMessageNowComparisonEnd()
-        {
-            ProgressInfoChangeMessage message = new()
-            {
-                ProgressMaximum = 1,
-                ProgressValue = 0,
-                IsProgressIndeterminate = false,
-                ProgressMessage = Resources.Strings.MessageStatusCompleteComparison
-            };
-            _ = WeakReferenceMessenger.Default.Send(message);
         }
     }
 }

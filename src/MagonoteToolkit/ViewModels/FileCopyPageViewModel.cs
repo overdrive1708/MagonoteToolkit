@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MagonoteToolkit.Models;
 using System;
 using System.Threading.Tasks;
 using System.Windows;
@@ -65,30 +66,6 @@ namespace MagonoteToolkit.ViewModels
         [ObservableProperty]
         private bool _isOperationEnable = true;
 
-        /// <summary>
-        /// プログレスバー現在値
-        /// </summary>
-        [ObservableProperty]
-        private int _progressValue = 0;
-
-        /// <summary>
-        /// プログレスバー最大値
-        /// </summary>
-        [ObservableProperty]
-        private int _progressMaximum = 1;
-
-        /// <summary>
-        /// 進捗メッセージ
-        /// </summary>
-        [ObservableProperty]
-        private string _progressMessage = string.Empty;
-
-        /// <summary>
-        /// プログレスバー不確定フラグ
-        /// </summary>
-        [ObservableProperty]
-        private bool _isProgressIndeterminate = false;
-
         //--------------------------------------------------
         // バインディングコマンド
         //--------------------------------------------------
@@ -119,6 +96,27 @@ namespace MagonoteToolkit.ViewModels
         [RelayCommand]
         private void Copy() => ExecuteCommandCopy();
 
+        //--------------------------------------------------
+        // 内部データ
+        //--------------------------------------------------
+        /// <summary>
+        /// プログレスバー現在値
+        /// </summary>
+        private int _progressValue = 0;
+
+        /// <summary>
+        /// プログレスバー最大値
+        /// </summary>
+        private int _progressMaximum = 1;
+
+        /// <summary>
+        /// 進捗メッセージ
+        /// </summary>
+        private string _progressMessage = string.Empty;
+
+        //--------------------------------------------------
+        // メソッド
+        //--------------------------------------------------
         /// <summary>
         /// ファイルパスドラッグコマンド実行処理
         /// </summary>
@@ -170,20 +168,22 @@ namespace MagonoteToolkit.ViewModels
             // コピー前処理
             if (!System.IO.Directory.Exists(CopySourcePath))
             {
-                ProgressMessage = Resources.Strings.MessageStatusCopySourceNotExist;
+                _progressMessage = Resources.Strings.MessageStatusCopySourceNotExist;
+                Messages.SendProgressInfoChangeMessageNotify(_progressMessage);
                 return;
             }
 
             if (!System.IO.Directory.Exists(CopyDestinationPath))
             {
-                ProgressMessage = Resources.Strings.MessageStatusCopyDestinationNotExist;
+                _progressMessage = Resources.Strings.MessageStatusCopyDestinationNotExist;
+                Messages.SendProgressInfoChangeMessageNotify(_progressMessage);
                 return;
             }
 
             IsOperationEnable = false;
-            IsProgressIndeterminate = true;
-            ProgressMessage = Resources.Strings.MessageStatusNowProcessing;
-            
+            _progressMessage = Resources.Strings.MessageStatusNowProcessing;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(_progressMessage);
+
             // コピー処理
             await Task.Run(() =>
             {
@@ -192,10 +192,10 @@ namespace MagonoteToolkit.ViewModels
                 {
                     if (System.IO.Directory.GetFiles(@CopySourcePath, "*", System.IO.SearchOption.AllDirectories) is string[] files)
                     {
-                        IsProgressIndeterminate = false;
-                        ProgressMaximum = files.Length;
-                        ProgressValue = 0;
-                        ProgressMessage = string.Format(Resources.Strings.MessageStatusNowCopying, ProgressValue, ProgressMaximum);
+                        _progressMaximum = files.Length;
+                        _progressValue = 0;
+                        _progressMessage = string.Format(Resources.Strings.MessageStatusNowCopying, _progressValue, _progressMaximum);
+                        Messages.SendProgressInfoChangeMessageProcessing(_progressMaximum, _progressValue, _progressMessage);
 
                         foreach (string file in files)
                         {
@@ -244,20 +244,18 @@ namespace MagonoteToolkit.ViewModels
                                 System.IO.File.Copy(file, destinationFilePath, true);
                             }
 
-                            ProgressValue++;
-                            ProgressMessage = string.Format(Resources.Strings.MessageStatusNowCopying, ProgressValue, ProgressMaximum);
+                            _progressValue++;
+                            _progressMessage = string.Format(Resources.Strings.MessageStatusNowCopying, _progressValue, _progressMaximum);
+                            Messages.SendProgressInfoChangeMessageProcessing(_progressMaximum, _progressValue, _progressMessage);
                         }
                     }
                 }
-
-                ProgressMaximum = 1;
-                ProgressValue = 0;
             });
 
             // コピー後処理
             IsOperationEnable = true;
-            IsProgressIndeterminate = false;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            _progressMessage = Resources.Strings.MessageStatusCompleteProcessing;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
     }
 }

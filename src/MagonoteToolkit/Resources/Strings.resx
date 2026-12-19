@@ -410,8 +410,7 @@
     <value>翻訳実施</value>
   </data>
   <data name="MessageStatusNowTranslation" xml:space="preserve">
-    <value>翻訳を行っています｡
-しばらくお待ちください｡</value>
+    <value>翻訳を行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="AITranslationDefaultPrompt" xml:space="preserve">
     <value>あなたはプロの翻訳家です。
@@ -475,8 +474,7 @@
 {0}</value>
   </data>
   <data name="MessageStatusNowProofreading" xml:space="preserve">
-    <value>校正を行っています｡
-しばらくお待ちください｡</value>
+    <value>校正を行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="TranslationPromptFilePath" xml:space="preserve">
     <value>翻訳プロンプトファイルパス</value>
@@ -547,8 +545,7 @@
     <value>ソースコードレビュー実施</value>
   </data>
   <data name="MessageStatusNowSourceCodeReviewing" xml:space="preserve">
-    <value>ソースコードレビューを行っています｡
-しばらくお待ちください｡</value>
+    <value>ソースコードレビューを行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="TestCaseGenerationPromptFilePath" xml:space="preserve">
     <value>テストケース生成プロンプトファイルパス</value>
@@ -563,8 +560,7 @@
     <value>テストケース生成実施</value>
   </data>
   <data name="MessageStatusNowTestCaseGenerating" xml:space="preserve">
-    <value>テストケース生成を行っています｡
-しばらくお待ちください｡</value>
+    <value>テストケース生成を行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="AITestCaseGeneration" xml:space="preserve">
     <value>AIテストケース生成</value>

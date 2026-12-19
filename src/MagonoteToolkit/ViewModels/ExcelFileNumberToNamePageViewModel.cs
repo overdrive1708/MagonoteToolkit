@@ -61,24 +61,6 @@ namespace MagonoteToolkit.ViewModels
         [ObservableProperty]
         private ObservableCollection<ExcelFileNumberToNameConverter.ExaminationResult> _examinationResultList = [];
 
-        /// <summary>
-        /// プログレスバー最大値
-        /// </summary>
-        [ObservableProperty]
-        private int _progressMaximum = 1;
-
-        /// <summary>
-        /// プログレスバー現在値
-        /// </summary>
-        [ObservableProperty]
-        private int _progressValue = 0;
-
-        /// <summary>
-        /// 進捗メッセージ
-        /// </summary>
-        [ObservableProperty]
-        private string _progressMessage = string.Empty;
-
         //--------------------------------------------------
         // バインディングコマンド
         //--------------------------------------------------
@@ -111,6 +93,24 @@ namespace MagonoteToolkit.ViewModels
         /// </summary>
         [RelayCommand]
         private void Examination() => ExecuteCommandExamination();
+
+        //--------------------------------------------------
+        // 内部データ
+        //--------------------------------------------------
+        /// <summary>
+        /// プログレスバー最大値
+        /// </summary>
+        private int _progressMaximum = 1;
+
+        /// <summary>
+        /// プログレスバー現在値
+        /// </summary>
+        private int _progressValue = 0;
+
+        /// <summary>
+        /// 進捗メッセージ
+        /// </summary>
+        private string _progressMessage = string.Empty;
 
         //--------------------------------------------------
         // メソッド
@@ -259,10 +259,11 @@ namespace MagonoteToolkit.ViewModels
 
             // 調査開始
             ExaminationResultList.Clear();
-            ProgressMaximum = ExaminationFiles.Count;
-            ProgressValue = 0;
             IsOperationEnable = false;
-            ProgressMessage = string.Format(Resources.Strings.MessageStatusNowExamination, ProgressValue, ProgressMaximum);
+            _progressMaximum = ExaminationFiles.Count;
+            _progressValue = 0;
+            _progressMessage = string.Format(Resources.Strings.MessageStatusNowExamination, _progressValue, _progressMaximum);
+            Messages.SendProgressInfoChangeMessageProcessing(_progressMaximum, _progressValue, _progressMessage);
 
             // 調査実施
             await Task.Run(() =>
@@ -274,15 +275,17 @@ namespace MagonoteToolkit.ViewModels
                     {
                         examinationResultList.Add(examinationResult);
                     }
-                    ProgressValue++;
-                    ProgressMessage = string.Format(Resources.Strings.MessageStatusNowExamination, ProgressValue, ProgressMaximum);
+                    _progressValue++;
+                    _progressMessage = string.Format(Resources.Strings.MessageStatusNowExamination, _progressValue, _progressMaximum);
+                    Messages.SendProgressInfoChangeMessageProcessing(_progressMaximum, _progressValue, _progressMessage);
                 }
             });
 
             // 調査完了
             ExaminationResultList = new(examinationResultList);
             IsOperationEnable = true;
-            ProgressMessage = Resources.Strings.MessageStatusCompleteExamination;
+            _progressMessage = Resources.Strings.MessageStatusCompleteExamination;
+            Messages.SendProgressInfoChangeMessageComplete(_progressMessage);
         }
 
         /// <summary>
@@ -316,20 +319,21 @@ namespace MagonoteToolkit.ViewModels
             {
                 // 調査設定の調査対象がない場合は調査実施不可
                 IsOperationEnable = false;
-                ProgressMessage = Resources.Strings.MessageStatusExaminationTargetEmpty;
+                _progressMessage = Resources.Strings.MessageStatusExaminationTargetEmpty;
             }
             else if (ExaminationFiles.Count == 0)
             {
                 // 調査ファイルがない場合は調査実施不可
                 IsOperationEnable = false;
-                ProgressMessage = Resources.Strings.MessageStatusExaminationFileEmpty;
+                _progressMessage = Resources.Strings.MessageStatusExaminationFileEmpty;
             }
             else
             {
                 // チェック通過時検査実施可能
                 IsOperationEnable = true;
-                ProgressMessage = Resources.Strings.MessageStatusAlreadyExamination;
+                _progressMessage = Resources.Strings.MessageStatusAlreadyExamination;
             }
+            Messages.SendProgressInfoChangeMessageNotify(_progressMessage);
         }
     }
 }

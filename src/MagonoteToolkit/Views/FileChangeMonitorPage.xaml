@@ -158,15 +158,6 @@
                     Command="{Binding RecheckCommand}"
                     Content="{x:Static resources:Strings.Recheck}"
                     IsEnabled="{Binding IsOperationEnable}" />
-
-                <Grid Margin="10,5,10,5">
-                    <ProgressBar VerticalAlignment="Stretch" IsIndeterminate="{Binding ProgressIsIndeterminate}" />
-                    <TextBlock
-                        Margin="0,5,0,5"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Text="{Binding ProgressMessage}" />
-                </Grid>
             </StackPanel>
         </ScrollViewer>
     </Grid>

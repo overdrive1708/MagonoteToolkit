@@ -76,13 +76,14 @@ namespace MagonoteToolkit.ViewModels
         {
             // 校正前処理
             IsOperationEnable = false;
-            ProofreadingResult = Resources.Strings.MessageStatusNowProofreading;
+            Messages.SendProgressInfoChangeMessageProcessingIndeterminate(Resources.Strings.MessageStatusNowProofreading);
 
             // 校正処理
             ProofreadingResult = await Task.Run(() => AIProofreader.Proofread(ProofreadingTargetText, SelectedModel));
 
             // 校正後処理
             IsOperationEnable = true;
+            Messages.SendProgressInfoChangeMessageComplete(Resources.Strings.MessageStatusCompleteProcessing);
         }
 
         /// <summary>
