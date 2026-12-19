@@ -1213,8 +1213,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   ソースコードレビューを行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   ソースコードレビューを行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowSourceCodeReviewing {
             get {

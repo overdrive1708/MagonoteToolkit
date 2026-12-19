@@ -545,8 +545,7 @@
     <value>ソースコードレビュー実施</value>
   </data>
   <data name="MessageStatusNowSourceCodeReviewing" xml:space="preserve">
-    <value>ソースコードレビューを行っています｡
-しばらくお待ちください｡</value>
+    <value>ソースコードレビューを行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="TestCaseGenerationPromptFilePath" xml:space="preserve">
     <value>テストケース生成プロンプトファイルパス</value>
