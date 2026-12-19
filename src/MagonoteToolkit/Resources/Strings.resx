@@ -474,8 +474,7 @@
 {0}</value>
   </data>
   <data name="MessageStatusNowProofreading" xml:space="preserve">
-    <value>校正を行っています｡
-しばらくお待ちください｡</value>
+    <value>校正を行っています｡しばらくお待ちください｡</value>
   </data>
   <data name="TranslationPromptFilePath" xml:space="preserve">
     <value>翻訳プロンプトファイルパス</value>

@@ -1204,8 +1204,7 @@ namespace MagonoteToolkit.Resources {
         }
         
         /// <summary>
-        ///   校正を行っています｡
-        ///しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
+        ///   校正を行っています｡しばらくお待ちください｡ に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string MessageStatusNowProofreading {
             get {
