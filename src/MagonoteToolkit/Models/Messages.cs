@@ -49,10 +49,10 @@ namespace MagonoteToolkit.Models
         }
 
         /// <summary>
-        /// 進捗情報変更メッセージ送信処理(処理開始：進捗率不定)
+        /// 進捗情報変更メッセージ送信処理(処理中：進捗率不定)
         /// </summary>
         /// <param name="progressMessage">進捗メッセージ</param>
-        public static void SendProgressInfoChangeMessageStartIndeterminate(string progressMessage)
+        public static void SendProgressInfoChangeMessageProcessingIndeterminate(string progressMessage)
         {
             ProgressInfoChangeMessage message = new()
             {

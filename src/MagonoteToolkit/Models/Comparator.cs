@@ -38,7 +38,7 @@ namespace MagonoteToolkit.Models
             int progressValue;
             CompareListItemsResult result = new();
 
-            Models.Messages.SendProgressInfoChangeMessageStartIndeterminate(Resources.Strings.MessageStatusNowProcessing);
+            Models.Messages.SendProgressInfoChangeMessageProcessingIndeterminate(Resources.Strings.MessageStatusNowProcessing);
 
             // 改行コードで分割してリスト化
             HashSet<string> beforeList = [.. beforeListItems.Split(["\r\n", "\r", "\n"], StringSplitOptions.None)];
